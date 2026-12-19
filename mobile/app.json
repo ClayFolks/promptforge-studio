@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "PromptForge Studio",
+    "slug": "promptforge-studio",
+    "version": "1.0.0",
+    "description": "Prompt-to-app companion: describe an app idea in plain English and see the parsed app spec, archetypes, and generated standalone HTML. Made by Farbod Yekta.",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0b0a1f"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.promptforgestudio"
+    },
+    "android": {
+      "package": "com.clayfolks.promptforgestudio",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0b0a1f"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
+  }
+}
