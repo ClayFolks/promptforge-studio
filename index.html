@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Made by Farbod Yekta. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PromptForge Studio turns a plain-English app idea into a working, interactive web app in a live preview, with a spec inspector, theme customizer, and standalone HTML export.">
+  <meta name="theme-color" content="#0b0a1f">
+  <title>PromptForge Studio · Prompt-to-App Builder</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icons/icon.svg" alt="" width="38" height="38">
+      <div>
+        <h1>PromptForge <span>Studio</span></h1>
+        <p>Describe an app. Watch it get built, live.</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Studio sections">
+      <button class="tab on" data-view="studio">Studio</button>
+      <button class="tab" data-view="library">Projects</button>
+      <button class="tab" data-view="ai">AI Mode</button>
+      <button class="tab" data-view="plans">Free vs Pro</button>
+    </nav>
+    <div id="pro-slot" class="pro-slot"></div>
+  </header>
+
+  <main>
+    <section id="view-studio" class="view studio">
+      <aside class="panel composer">
+        <div class="panel-head"><h2>1 · Describe your app</h2><span class="muted" id="engine-label">Offline engine</span></div>
+        <label class="sr" for="prompt">App idea</label>
+        <textarea id="prompt" rows="3" maxlength="300" placeholder="e.g. a habit tracker with streaks and dark mode"></textarea>
+        <div class="row">
+          <button id="build" class="btn primary">⚡ Build app</button>
+          <button id="surprise" class="btn ghost">🎲 Surprise me</button>
+        </div>
+        <div class="examples" id="examples" aria-label="Example prompts"></div>
+
+        <div class="panel-head sub"><h2>2 · App type</h2><span class="muted">14 archetypes</span></div>
+        <div class="archetypes" id="archetypes"></div>
+
+        <div class="panel-head sub"><h2>3 · Customize</h2><span class="lock-hint" id="custom-lock"></span></div>
+        <div id="customizer" class="customizer">
+          <div class="cust-row"><span>Title</span><input id="c-title" maxlength="40"></div>
+          <div class="cust-row"><span>Mode</span><div class="seg" id="c-mode"><button data-v="dark">Dark</button><button data-v="light">Light</button></div></div>
+          <div class="cust-row"><span>Accent</span><div class="swatches" id="c-palette"></div></div>
+          <div class="cust-row"><span>Font</span><select id="c-font"></select></div>
+          <div class="cust-row"><span>Corners</span><input id="c-radius" type="range" min="0" max="28" value="16"></div>
+          <div class="cust-row"><span>Density</span><div class="seg" id="c-density"><button data-v="comfortable">Comfortable</button><button data-v="compact">Compact</button></div></div>
+          <div class="cust-row"><span>Layout</span><div class="seg" id="c-layout"><button data-v="stacked">Stacked</button><button data-v="grid">Two columns</button></div></div>
+          <div class="cust-row top"><span>Components</span><div class="checks" id="c-components"></div></div>
+        </div>
+        <div class="row">
+          <button id="save-project" class="btn ghost">💾 Save project</button>
+          <button id="reset-theme" class="btn ghost">Reset style</button>
+        </div>
+      </aside>
+
+      <section class="panel preview-panel">
+        <div class="panel-head">
+          <h2>Live preview</h2>
+          <div class="seg small" id="viewport"><button data-v="desktop" class="on">🖥 Desktop</button><button data-v="mobile">📱 Mobile</button></div>
+          <button id="reload-preview" class="btn ghost tiny" title="Reload preview">↻</button>
+        </div>
+        <div class="stage" id="stage">
+          <div class="device" id="device">
+            <div class="device-bar"><i></i><i></i><i></i><span id="device-url">promptforge://preview</span></div>
+            <iframe id="preview" title="Generated app live preview" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+          </div>
+        </div>
+        <p class="hint">The preview is a real sandboxed app: click, type, add items, and it keeps working after export.</p>
+      </section>
+
+      <aside class="panel inspector">
+        <div class="panel-head"><h2>Parsed spec</h2><span class="muted" id="conf"></span></div>
+        <div id="spec"></div>
+        <div class="panel-head sub"><h2>Export</h2></div>
+        <div class="row wrap">
+          <button id="export-html" class="btn primary">⬇ Standalone .html</button>
+          <button id="export-pwa" class="btn ghost">⬇ PWA bundle</button>
+        </div>
+        <div class="row wrap">
+          <button id="copy-src" class="btn ghost">📋 Copy source</button>
+          <button id="dl-spec" class="btn ghost">⬇ Spec JSON</button>
+          <button id="toggle-src" class="btn ghost">👁 View source</button>
+        </div>
+        <pre id="source" class="source" hidden></pre>
+      </aside>
+    </section>
+
+    <section id="view-library" class="view" hidden>
+      <div class="panel wide">
+        <div class="panel-head"><h2>Saved projects</h2><span class="muted" id="lib-count"></span></div>
+        <div id="library" class="library"></div>
+      </div>
+    </section>
+
+    <section id="view-ai" class="view" hidden>
+      <div class="panel wide narrow">
+        <div class="panel-head"><h2>Bring-your-own AI API key</h2><span class="lock-hint" id="ai-lock"></span></div>
+        <p class="muted">Optional. PromptForge works fully offline with its built-in deterministic engine. If you add an OpenAI-compatible endpoint, PromptForge asks it to pick the best archetype, title, and theme for your prompt, then builds the app locally. Your key is stored only in this browser's localStorage and is sent only to the endpoint you enter.</p>
+        <div id="ai-form" class="ai-form">
+          <label>Endpoint URL<input id="ai-endpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions"></label>
+          <label>Model<input id="ai-model" placeholder="gpt-4o-mini"></label>
+          <label>API key<input id="ai-key" type="password" autocomplete="off" placeholder="Stored only on this device"></label>
+          <label class="toggle"><input type="checkbox" id="ai-enabled"> Use AI mode when building</label>
+          <div class="row wrap"><button id="ai-save" class="btn primary">Save settings</button><button id="ai-test" class="btn ghost">Test connection</button><button id="ai-clear" class="btn ghost">Forget key</button></div>
+          <p id="ai-status" class="muted" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-plans" class="view" hidden>
+      <div class="panel wide">
+        <div class="panel-head"><h2>Free vs. Pro</h2></div>
+        <div class="plans">
+          <div class="plan"><h3>Free</h3><ul><li>3 starter archetypes: Habit Tracker, Split-Bill Tip Calculator, Pomodoro Study Timer</li><li>Live interactive preview with Desktop / Mobile toggle</li><li>Parsed spec inspector</li><li>Example prompts</li></ul></div>
+          <div class="plan pro"><h3>Pro</h3><ul><li>All 14 app archetypes</li><li>Theme &amp; component customizer</li><li>Standalone HTML export and PWA bundle</li><li>Copy source and spec JSON download</li><li>Saved projects library</li><li>Bring-your-own AI API key mode</li></ul><a class="btn primary" href="https://payhip.com/b/DQT94" target="_blank" rel="noopener noreferrer">Get the $19.99 All-Access Pass</a></div>
+        </div>
+        <p class="muted">Already bought a key? Click <b>Unlock Pro</b> in the top bar and paste it. An All-Access key also unlocks the other ClayFolks apps in this browser.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>PromptForge Studio · ClayFolks · MIT License</span><span>Runs entirely in your browser · works offline</span></footer>
+
+  <script src="./js/pro-gate.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

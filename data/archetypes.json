@@ -1,0 +1,942 @@
+{
+  "version": 1,
+  "archetypes": [
+    {
+      "id": "habit-tracker",
+      "name": "Habit Tracker",
+      "tier": "free",
+      "icon": "🔥",
+      "tagline": "Daily habits with streaks and a weekly grid.",
+      "keywords": [
+        "habit",
+        "habits",
+        "streak",
+        "streaks",
+        "routine",
+        "daily goal",
+        "track habits",
+        "habit tracker"
+      ],
+      "example": "a habit tracker with streaks and dark mode",
+      "defaultTitle": "Habit Tracker",
+      "widgets": [
+        "habit list",
+        "streak counter",
+        "7-day grid",
+        "add habit form",
+        "progress ring"
+      ],
+      "dataFields": [
+        {
+          "name": "habits",
+          "type": "array",
+          "fields": [
+            "id",
+            "name",
+            "emoji",
+            "doneDates"
+          ]
+        },
+        {
+          "name": "streak",
+          "type": "number"
+        }
+      ],
+      "actions": [
+        "add habit",
+        "toggle today",
+        "delete habit",
+        "reset all"
+      ],
+      "components": [
+        {
+          "id": "stats",
+          "label": "Streak stats"
+        },
+        {
+          "id": "week",
+          "label": "7-day grid"
+        },
+        {
+          "id": "add",
+          "label": "Add habit form"
+        }
+      ]
+    },
+    {
+      "id": "tip-calculator",
+      "name": "Split-Bill Tip Calculator",
+      "tier": "free",
+      "icon": "🧾",
+      "tagline": "Split a bill, pick a tip, see per-person totals.",
+      "keywords": [
+        "tip",
+        "tips",
+        "split bill",
+        "split the bill",
+        "bill splitter",
+        "gratuity",
+        "per person",
+        "restaurant bill",
+        "calculator"
+      ],
+      "example": "a split-bill tip calculator",
+      "defaultTitle": "Split the Bill",
+      "widgets": [
+        "bill input",
+        "tip presets",
+        "custom tip slider",
+        "people stepper",
+        "summary cards"
+      ],
+      "dataFields": [
+        {
+          "name": "bill",
+          "type": "currency"
+        },
+        {
+          "name": "tipPercent",
+          "type": "percent"
+        },
+        {
+          "name": "people",
+          "type": "integer"
+        }
+      ],
+      "actions": [
+        "choose tip",
+        "change party size",
+        "round up",
+        "reset"
+      ],
+      "components": [
+        {
+          "id": "presets",
+          "label": "Tip preset buttons"
+        },
+        {
+          "id": "slider",
+          "label": "Custom tip slider"
+        },
+        {
+          "id": "round",
+          "label": "Round-up option"
+        },
+        {
+          "id": "breakdown",
+          "label": "Per-person breakdown"
+        }
+      ]
+    },
+    {
+      "id": "pomodoro",
+      "name": "Pomodoro Study Timer",
+      "tier": "free",
+      "icon": "⏱️",
+      "tagline": "Focus and break cycles with session counting.",
+      "keywords": [
+        "pomodoro",
+        "study timer",
+        "focus timer",
+        "timer",
+        "work session",
+        "break timer",
+        "study"
+      ],
+      "example": "a Pomodoro study timer",
+      "defaultTitle": "Focus Timer",
+      "widgets": [
+        "countdown ring",
+        "start/pause/reset",
+        "mode switch",
+        "session dots",
+        "duration settings"
+      ],
+      "dataFields": [
+        {
+          "name": "focusMinutes",
+          "type": "integer"
+        },
+        {
+          "name": "breakMinutes",
+          "type": "integer"
+        },
+        {
+          "name": "sessions",
+          "type": "integer"
+        }
+      ],
+      "actions": [
+        "start",
+        "pause",
+        "reset",
+        "skip",
+        "change durations"
+      ],
+      "components": [
+        {
+          "id": "ring",
+          "label": "Progress ring"
+        },
+        {
+          "id": "sessions",
+          "label": "Session counter"
+        },
+        {
+          "id": "settings",
+          "label": "Duration settings"
+        },
+        {
+          "id": "sound",
+          "label": "Chime on finish"
+        }
+      ]
+    },
+    {
+      "id": "flashcards",
+      "name": "Flashcard Quiz",
+      "tier": "pro",
+      "icon": "🃏",
+      "tagline": "Flip cards, mark known ones, track your score.",
+      "keywords": [
+        "flashcard",
+        "flashcards",
+        "quiz",
+        "study cards",
+        "vocabulary",
+        "deck",
+        "memorize",
+        "trivia"
+      ],
+      "example": "a flashcard quiz app",
+      "defaultTitle": "Flashcard Quiz",
+      "widgets": [
+        "flip card",
+        "know / review buttons",
+        "progress bar",
+        "score",
+        "shuffle"
+      ],
+      "dataFields": [
+        {
+          "name": "cards",
+          "type": "array",
+          "fields": [
+            "front",
+            "back"
+          ]
+        },
+        {
+          "name": "known",
+          "type": "array"
+        }
+      ],
+      "actions": [
+        "flip",
+        "next",
+        "previous",
+        "mark known",
+        "shuffle",
+        "restart"
+      ],
+      "components": [
+        {
+          "id": "progress",
+          "label": "Progress bar"
+        },
+        {
+          "id": "score",
+          "label": "Score"
+        },
+        {
+          "id": "shuffle",
+          "label": "Shuffle button"
+        },
+        {
+          "id": "add",
+          "label": "Add card form"
+        }
+      ]
+    },
+    {
+      "id": "budget-planner",
+      "name": "Budget Planner",
+      "tier": "pro",
+      "icon": "💰",
+      "tagline": "Plan income, log expenses, watch what is left.",
+      "keywords": [
+        "budget",
+        "budget planner",
+        "expenses",
+        "expense tracker",
+        "spending",
+        "income",
+        "money",
+        "finance",
+        "savings"
+      ],
+      "example": "a budget planner",
+      "defaultTitle": "Budget Planner",
+      "widgets": [
+        "income input",
+        "expense form",
+        "category chart",
+        "remaining balance",
+        "transaction list"
+      ],
+      "dataFields": [
+        {
+          "name": "income",
+          "type": "currency"
+        },
+        {
+          "name": "expenses",
+          "type": "array",
+          "fields": [
+            "label",
+            "amount",
+            "category"
+          ]
+        }
+      ],
+      "actions": [
+        "set income",
+        "add expense",
+        "delete expense",
+        "filter by category"
+      ],
+      "components": [
+        {
+          "id": "chart",
+          "label": "Category bars"
+        },
+        {
+          "id": "list",
+          "label": "Transaction list"
+        },
+        {
+          "id": "summary",
+          "label": "Summary cards"
+        }
+      ]
+    },
+    {
+      "id": "recipe-scaler",
+      "name": "Recipe Scaler",
+      "tier": "pro",
+      "icon": "🥘",
+      "tagline": "Scale ingredient amounts to any serving size.",
+      "keywords": [
+        "recipe",
+        "recipes",
+        "scaler",
+        "scale recipe",
+        "servings",
+        "ingredients",
+        "cooking",
+        "baking"
+      ],
+      "example": "a recipe scaler",
+      "defaultTitle": "Recipe Scaler",
+      "widgets": [
+        "servings stepper",
+        "ingredient table",
+        "unit toggle",
+        "copy list"
+      ],
+      "dataFields": [
+        {
+          "name": "baseServings",
+          "type": "integer"
+        },
+        {
+          "name": "ingredients",
+          "type": "array",
+          "fields": [
+            "name",
+            "amount",
+            "unit"
+          ]
+        }
+      ],
+      "actions": [
+        "change servings",
+        "add ingredient",
+        "toggle units",
+        "copy list"
+      ],
+      "components": [
+        {
+          "id": "units",
+          "label": "Metric / US toggle"
+        },
+        {
+          "id": "add",
+          "label": "Add ingredient form"
+        },
+        {
+          "id": "copy",
+          "label": "Copy list button"
+        }
+      ]
+    },
+    {
+      "id": "todo-list",
+      "name": "To-Do List",
+      "tier": "pro",
+      "icon": "✅",
+      "tagline": "Tasks with priorities, filters, and progress.",
+      "keywords": [
+        "todo",
+        "to-do",
+        "to do",
+        "task",
+        "tasks",
+        "checklist",
+        "task list",
+        "chores"
+      ],
+      "example": "a to-do list with priorities",
+      "defaultTitle": "My Tasks",
+      "widgets": [
+        "task input",
+        "priority picker",
+        "filters",
+        "progress bar",
+        "task list"
+      ],
+      "dataFields": [
+        {
+          "name": "tasks",
+          "type": "array",
+          "fields": [
+            "id",
+            "text",
+            "done",
+            "priority"
+          ]
+        }
+      ],
+      "actions": [
+        "add task",
+        "complete task",
+        "delete task",
+        "filter",
+        "clear completed"
+      ],
+      "components": [
+        {
+          "id": "filters",
+          "label": "Filters"
+        },
+        {
+          "id": "progress",
+          "label": "Progress bar"
+        },
+        {
+          "id": "priority",
+          "label": "Priority tags"
+        }
+      ]
+    },
+    {
+      "id": "water-tracker",
+      "name": "Water Intake Tracker",
+      "tier": "pro",
+      "icon": "💧",
+      "tagline": "Log glasses of water toward a daily goal.",
+      "keywords": [
+        "water",
+        "hydration",
+        "hydrate",
+        "glasses of water",
+        "drink water",
+        "water tracker"
+      ],
+      "example": "a water intake tracker with a daily goal",
+      "defaultTitle": "Water Tracker",
+      "widgets": [
+        "fill glass",
+        "plus/minus buttons",
+        "goal setter",
+        "weekly history"
+      ],
+      "dataFields": [
+        {
+          "name": "glasses",
+          "type": "integer"
+        },
+        {
+          "name": "goal",
+          "type": "integer"
+        },
+        {
+          "name": "history",
+          "type": "array"
+        }
+      ],
+      "actions": [
+        "add glass",
+        "remove glass",
+        "set goal",
+        "reset day"
+      ],
+      "components": [
+        {
+          "id": "glass",
+          "label": "Animated glass"
+        },
+        {
+          "id": "goal",
+          "label": "Goal setter"
+        },
+        {
+          "id": "history",
+          "label": "Weekly history"
+        }
+      ]
+    },
+    {
+      "id": "unit-converter",
+      "name": "Unit Converter",
+      "tier": "pro",
+      "icon": "📏",
+      "tagline": "Convert length, weight, temperature, and volume.",
+      "keywords": [
+        "unit converter",
+        "convert",
+        "conversion",
+        "units",
+        "metric",
+        "imperial",
+        "celsius",
+        "fahrenheit",
+        "kilometers",
+        "miles"
+      ],
+      "example": "a unit converter for length and temperature",
+      "defaultTitle": "Unit Converter",
+      "widgets": [
+        "category tabs",
+        "from/to selects",
+        "swap button",
+        "result"
+      ],
+      "dataFields": [
+        {
+          "name": "category",
+          "type": "enum"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "from",
+          "type": "unit"
+        },
+        {
+          "name": "to",
+          "type": "unit"
+        }
+      ],
+      "actions": [
+        "choose category",
+        "convert",
+        "swap units"
+      ],
+      "components": [
+        {
+          "id": "tabs",
+          "label": "Category tabs"
+        },
+        {
+          "id": "swap",
+          "label": "Swap button"
+        },
+        {
+          "id": "table",
+          "label": "Quick reference table"
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "name": "Quick Notes",
+      "tier": "pro",
+      "icon": "📝",
+      "tagline": "Color-coded notes with search and pinning.",
+      "keywords": [
+        "notes",
+        "note",
+        "notepad",
+        "memo",
+        "notebook",
+        "sticky notes",
+        "journal notes"
+      ],
+      "example": "a quick notes app with search",
+      "defaultTitle": "Quick Notes",
+      "widgets": [
+        "note editor",
+        "color picker",
+        "search",
+        "note grid",
+        "pin"
+      ],
+      "dataFields": [
+        {
+          "name": "notes",
+          "type": "array",
+          "fields": [
+            "id",
+            "title",
+            "body",
+            "color",
+            "pinned",
+            "updated"
+          ]
+        }
+      ],
+      "actions": [
+        "create note",
+        "edit note",
+        "pin note",
+        "search",
+        "delete note"
+      ],
+      "components": [
+        {
+          "id": "search",
+          "label": "Search box"
+        },
+        {
+          "id": "colors",
+          "label": "Color picker"
+        },
+        {
+          "id": "pin",
+          "label": "Pinning"
+        }
+      ]
+    },
+    {
+      "id": "countdown",
+      "name": "Event Countdown",
+      "tier": "pro",
+      "icon": "🎉",
+      "tagline": "Count down days, hours, and minutes to events.",
+      "keywords": [
+        "countdown",
+        "count down",
+        "days until",
+        "event",
+        "birthday",
+        "deadline",
+        "days left"
+      ],
+      "example": "an event countdown timer",
+      "defaultTitle": "Countdowns",
+      "widgets": [
+        "event form",
+        "countdown cards",
+        "live ticking",
+        "progress to date"
+      ],
+      "dataFields": [
+        {
+          "name": "events",
+          "type": "array",
+          "fields": [
+            "name",
+            "date"
+          ]
+        }
+      ],
+      "actions": [
+        "add event",
+        "delete event",
+        "sort by date"
+      ],
+      "components": [
+        {
+          "id": "form",
+          "label": "Add event form"
+        },
+        {
+          "id": "seconds",
+          "label": "Show seconds"
+        },
+        {
+          "id": "progress",
+          "label": "Progress bars"
+        }
+      ]
+    },
+    {
+      "id": "workout-log",
+      "name": "Workout Log",
+      "tier": "pro",
+      "icon": "🏋️",
+      "tagline": "Log sets, reps, and weight with volume totals.",
+      "keywords": [
+        "workout",
+        "workouts",
+        "gym",
+        "exercise",
+        "sets",
+        "reps",
+        "fitness",
+        "training log",
+        "lifting"
+      ],
+      "example": "a workout log for sets and reps",
+      "defaultTitle": "Workout Log",
+      "widgets": [
+        "exercise form",
+        "set rows",
+        "volume summary",
+        "history"
+      ],
+      "dataFields": [
+        {
+          "name": "entries",
+          "type": "array",
+          "fields": [
+            "exercise",
+            "sets",
+            "reps",
+            "weight",
+            "date"
+          ]
+        }
+      ],
+      "actions": [
+        "log set",
+        "delete entry",
+        "filter by exercise"
+      ],
+      "components": [
+        {
+          "id": "summary",
+          "label": "Volume summary"
+        },
+        {
+          "id": "history",
+          "label": "History list"
+        },
+        {
+          "id": "chart",
+          "label": "Volume by exercise"
+        }
+      ]
+    },
+    {
+      "id": "mood-journal",
+      "name": "Mood Journal",
+      "tier": "pro",
+      "icon": "🌤️",
+      "tagline": "Check in with a mood and a short note each day.",
+      "keywords": [
+        "mood",
+        "mood journal",
+        "feelings",
+        "journal",
+        "diary",
+        "check-in",
+        "emotions"
+      ],
+      "example": "a mood journal with daily check-ins",
+      "defaultTitle": "Mood Journal",
+      "widgets": [
+        "mood picker",
+        "note field",
+        "entries list",
+        "mood trend"
+      ],
+      "dataFields": [
+        {
+          "name": "entries",
+          "type": "array",
+          "fields": [
+            "date",
+            "mood",
+            "note"
+          ]
+        }
+      ],
+      "actions": [
+        "pick mood",
+        "save entry",
+        "delete entry"
+      ],
+      "components": [
+        {
+          "id": "trend",
+          "label": "Mood trend"
+        },
+        {
+          "id": "entries",
+          "label": "Entries list"
+        },
+        {
+          "id": "note",
+          "label": "Note field"
+        }
+      ]
+    },
+    {
+      "id": "random-picker",
+      "name": "Random Picker & Dice",
+      "tier": "pro",
+      "icon": "🎲",
+      "tagline": "Pick a random option or roll dice from a list.",
+      "keywords": [
+        "random",
+        "picker",
+        "dice",
+        "roll",
+        "wheel",
+        "choose for me",
+        "decision",
+        "spin",
+        "lottery"
+      ],
+      "example": "a random picker wheel for dinner ideas",
+      "defaultTitle": "Random Picker",
+      "widgets": [
+        "options list",
+        "pick button",
+        "result banner",
+        "dice roller",
+        "history"
+      ],
+      "dataFields": [
+        {
+          "name": "options",
+          "type": "array"
+        },
+        {
+          "name": "history",
+          "type": "array"
+        }
+      ],
+      "actions": [
+        "add option",
+        "remove option",
+        "pick",
+        "roll dice"
+      ],
+      "components": [
+        {
+          "id": "dice",
+          "label": "Dice roller"
+        },
+        {
+          "id": "history",
+          "label": "Pick history"
+        },
+        {
+          "id": "options",
+          "label": "Options editor"
+        }
+      ]
+    }
+  ],
+  "themes": {
+    "palettes": [
+      {
+        "id": "indigo",
+        "name": "Indigo",
+        "accent": "#6366f1",
+        "accent2": "#8b5cf6"
+      },
+      {
+        "id": "emerald",
+        "name": "Emerald",
+        "accent": "#10b981",
+        "accent2": "#059669"
+      },
+      {
+        "id": "sunset",
+        "name": "Sunset",
+        "accent": "#f97316",
+        "accent2": "#ef4444"
+      },
+      {
+        "id": "ocean",
+        "name": "Ocean",
+        "accent": "#0ea5e9",
+        "accent2": "#2563eb"
+      },
+      {
+        "id": "rose",
+        "name": "Rose",
+        "accent": "#ec4899",
+        "accent2": "#a855f7"
+      },
+      {
+        "id": "amber",
+        "name": "Amber",
+        "accent": "#f59e0b",
+        "accent2": "#d97706"
+      }
+    ],
+    "fonts": [
+      {
+        "id": "system",
+        "name": "System Sans",
+        "stack": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      },
+      {
+        "id": "rounded",
+        "name": "Rounded",
+        "stack": "'Trebuchet MS', 'Segoe UI', system-ui, sans-serif"
+      },
+      {
+        "id": "serif",
+        "name": "Serif",
+        "stack": "Georgia, 'Times New Roman', serif"
+      },
+      {
+        "id": "mono",
+        "name": "Monospace",
+        "stack": "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
+      }
+    ],
+    "colorWords": {
+      "blue": "ocean",
+      "ocean": "ocean",
+      "teal": "emerald",
+      "green": "emerald",
+      "emerald": "emerald",
+      "orange": "sunset",
+      "red": "sunset",
+      "sunset": "sunset",
+      "pink": "rose",
+      "purple": "indigo",
+      "violet": "indigo",
+      "indigo": "indigo",
+      "rose": "rose",
+      "yellow": "amber",
+      "amber": "amber",
+      "gold": "amber"
+    }
+  },
+  "examples": [
+    "a habit tracker with streaks and dark mode",
+    "a split-bill tip calculator",
+    "a flashcard quiz app",
+    "a budget planner",
+    "a Pomodoro study timer",
+    "a recipe scaler",
+    "a to-do list with priorities",
+    "a water intake tracker with a daily goal",
+    "a unit converter for length and temperature",
+    "a quick notes app with search",
+    "an event countdown timer",
+    "a workout log for sets and reps",
+    "a mood journal with daily check-ins",
+    "a random picker wheel for dinner ideas"
+  ]
+}
