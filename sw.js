@@ -1,5 +1,5 @@
 /* PromptForge Studio service worker: app shell cache-first, JSON data network-first. */
-const VERSION = "promptforge-studio-v1";
+const VERSION = "promptforge-studio-v2";
 const SHELL = [
   "./",
   "index.html",
